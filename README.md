@@ -1,8 +1,11 @@
-# NSFW Blocker & Privacy Guard for Linux
+# NSFW Blocker & Privacy Guard
 
-Bộ cấu hình chặn trang web 18+ toàn hệ thống nhiều lớp cho Linux (Debian, Ubuntu, Linux Mint, Fedora, Arch Linux, openSUSE), chống lách DNS, chặn truy vấn tìm kiếm 18+ ngay trong trình duyệt và tắt lưu lịch sử duyệt web cục bộ.
+Bộ cấu hình chặn trang web 18+ toàn hệ thống nhiều lớp, có lớp chống xóa/sửa và chế độ cai nghiện — cho **Linux** (Debian, Ubuntu, Linux Mint, Fedora, Arch Linux, openSUSE) và **Windows 10 / 11**.
 
-## Cài đặt nhanh bằng 1 lệnh
+- Linux: `install.sh` / `lock.sh` / `status.sh` / `uninstall.sh`
+- Windows: [`windows/`](windows/README.md) — `install.ps1`, `lock.ps1`, `status.ps1`, `uninstall.ps1`
+
+## Cài đặt nhanh bằng 1 lệnh (Linux)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/khanghack222/nsfw-blocker-linux/main/install.sh | sudo bash
@@ -119,6 +122,23 @@ sudo ./uninstall.sh --token <ma_khoi_phuc>
 ```
 
 `uninstall.sh` dừng và gỡ `nsfw-guard`, bỏ `chattr +i`, xóa bản niêm phong, rồi mới gỡ các lớp chặn.
+
+### Windows 10 / 11
+
+Xem hướng dẫn riêng: [`windows/README.md`](windows/README.md).
+
+```powershell
+# PowerShell (Run as administrator), trong thư mục windows/
+.\install.ps1
+.\lock.ps1 -Days 30
+.\status.ps1
+.\uninstall.ps1
+```
+
+Bản Windows dùng Task Scheduler (2 neo độc lập) thay cho systemd, Windows
+Firewall thay cho nftables, và registry policy thay cho policy file. Cùng một
+mô hình: trạng thái khóa ký HMAC, bản sao dự phòng, chống lùi đồng hồ, phạt
+tối đa 7 ngày, trần 365 ngày, fail-open khi trạng thái hỏng.
 
 ## Kết quả kiểm tra thực tế (`./status.sh`)
 
