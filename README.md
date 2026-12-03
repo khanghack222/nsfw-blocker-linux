@@ -1,5 +1,7 @@
 # NSFW Blocker & Privacy Guard
 
+[![CI](https://github.com/khanghack222/nsfw-blocker-linux/actions/workflows/ci.yml/badge.svg)](https://github.com/khanghack222/nsfw-blocker-linux/actions/workflows/ci.yml)
+
 Bộ cấu hình chặn trang web 18+ toàn hệ thống nhiều lớp, có lớp chống xóa/sửa và chế độ cai nghiện — cho **Linux** (Debian, Ubuntu, Linux Mint, Fedora, Arch Linux, openSUSE) và **Windows 10 / 11**.
 
 - Linux: `install.sh` / `lock.sh` / `status.sh` / `uninstall.sh`
@@ -23,7 +25,7 @@ sudo ./install.sh
 ## Các lớp bảo vệ
 
 1. **DNS cục bộ (`dnsmasq` + HaGeZi NSFW + tên miền Việt Nam):**
-   - Chặn >100.000 tên miền 18+ quốc tế (`99-hagezi-nsfw.conf`), các trang/gương 18+ Việt Nam (`vlxx.*`, `sextop1.*`, `phimsex.*`, `viet69.*`, `heovl.*`, `gaigu.*`, `thiendia*`, `lauxanh.*`, `hentaivn.*`, `lxhentai.*`, `sayhentai.*`...) và toàn bộ đuôi miền `.porn`, `.sex`, `.xxx`, `.adult`.
+   - Chặn ~164.000 tên miền 18+ quốc tế (`99-nsfw-multi.conf`) và ~81.000 mục adblock/tracker (`99-hagezi-adblock.conf`), cùng danh sách 18+ Việt Nam (`vlxx.*`, `sextop1.*`, `phimsex.*`, `viet69.*`, `heovl.*`, `gaigu.*`, `thiendia*`, `lauxanh.*`, `hentaivn.*`, `lxhentai.*`, `sayhentai.*`...) và toàn bộ đuôi miền `.porn`, `.sex`, `.xxx`, `.adult`.
    - Chặn các máy chủ DNS-over-HTTPS (`dns.google`, `cloudflare-dns.com`, `mozilla.cloudflare-dns.com`...).
    - Ép SafeSearch qua DNS cho `Google`, `Bing`, `DuckDuckGo`.
    - Tự động cập nhật hàng tuần qua `adblock-dns-update.timer`.
@@ -35,7 +37,8 @@ sudo ./install.sh
    - Tắt DoH, ép SafeSearch, chặn tên miền 18+ (`URLBlocklist` / `WebsiteFilter`).
    - Tắt lưu lịch sử duyệt web cục bộ (`SavingBrowserHistoryDisabled: true`, tự dọn khi thoát, tắt Chrome Sync).
 5. **Tiện ích `NSFW Search Guard` (MV3 `declarativeNetRequest`):**
-   - Chặn truy vấn tìm kiếm từ khóa 18+ trên Google, YouTube, Bing, DuckDuckGo, Yahoo, Cốc Cốc ngay tại trình duyệt (`ERR_BLOCKED_BY_CLIENT`) **trước khi gửi request ra mạng**, giúp tránh lưu truy vấn lên Google My Activity.
+   - 84 rule chặn truy vấn tìm kiếm từ khóa 18+ trên Google, YouTube, Bing, DuckDuckGo, Yahoo, Cốc Cốc, Brave, Ecosia, Startpage, Yandex ngay tại trình duyệt (`ERR_BLOCKED_BY_CLIENT`) **trước khi gửi request ra mạng**, giúp tránh lưu truy vấn lên Google My Activity.
+   - Mỗi cụm từ có dấu cách được khớp cả dạng `+` và `%20`.
 6. **Lớp bảo vệ `nsfw-guard` (chống xóa, chống sửa, chống gỡ lén):**
    - Xem mục riêng bên dưới.
 
@@ -76,7 +79,7 @@ Bộ script này chạm vào DNS, firewall và policy trình duyệt, nên các 
 - **Không `flush ruleset`.** Tường lửa chỉ dùng một bảng riêng `inet nsfw_guard`, tạo/xóa đúng bảng đó. Docker, libvirt, tailscale, wireguard, fail2ban của bạn giữ nguyên. (Có test: thêm bảng giả lập docker + rule NAT, nạp lại cấu hình 3 lần, bảng và rule vẫn còn.)
 - **Không phá dpkg/apt.** `/etc/nftables.conf` là conffile của gói `nftables`, nên `harden.sh` cài hook `/etc/apt/apt.conf.d/99-nsfw-guard-immutable`: trước mỗi thao tác gói thì bỏ `chattr +i`, xong thì khóa lại. Nếu không có hook này, `apt upgrade` sẽ gặp "Operation not permitted" và có thể làm hỏng trạng thái gói.
 - **Không để máy mất DNS.** Sau khi cài, `install.sh` kiểm tra dnsmasq có trả lời trên `127.0.0.1` không. Nếu không, nó **tự bật lại** `DNSStubListener` của `systemd-resolved` và reload NetworkManager. `uninstall.sh` cũng gỡ file đó và bật lại stub — trước đây file này bị bỏ sót khi gỡ.
-- **Không chặn nhầm tên miền phổ biến.** Danh sách sau khi cài (≈244.000 mục) được đối chiếu: không có `google.com`, `youtube.com`, `facebook.com`, `github.com`, `cloudflare.com`, `wikipedia.org`, `reddit.com`, `microsoft.com`, `apple.com`, `shopee.vn`, `zalo.me`, `vnexpress.net`... TLD trần bị chặn chỉ có 4: `.porn`, `.sex`, `.xxx`, `.adult`.
+- **Không chặn nhầm tên miền phổ biến.** Danh sách sau khi cài (≈245.000 mục, số thật thay đổi theo nguồn mỗi tuần) được đối chiếu: không có `google.com`, `youtube.com`, `facebook.com`, `github.com`, `cloudflare.com`, `wikipedia.org`, `reddit.com`, `microsoft.com`, `apple.com`, `shopee.vn`, `zalo.me`, `vnexpress.net`... TLD trần bị chặn chỉ có 4: `.porn`, `.sex`, `.xxx`, `.adult`.
 - **Không tự khóa vĩnh viễn.** Đã mô tả ở mục trên: trần 365 ngày, phạt tối đa 7 ngày, fail-open khi trạng thái hỏng.
 - **Không làm chậm máy khi mất mạng.** Trình cập nhật danh sách có khóa `flock` và cooldown 30 phút — mất mạng thì nó không quay vòng tải lại mỗi 5 giây.
 
@@ -140,7 +143,27 @@ Firewall thay cho nftables, và registry policy thay cho policy file. Cùng mộ
 mô hình: trạng thái khóa ký HMAC, bản sao dự phòng, chống lùi đồng hồ, phạt
 tối đa 7 ngày, trần 365 ngày, fail-open khi trạng thái hỏng.
 
-## Kết quả kiểm tra thực tế (`./status.sh`)
+## Kiểm tra chất lượng
+
+Danh sách chặn có **một nguồn duy nhất** là khối `RULES` trong
+`configs/update-adblock-dns`; ba file phụ thuộc (Windows hosts, Chromium,
+Firefox) được sinh tự động, không sửa tay:
+
+```bash
+python3 tools/sync-lists.py          # sinh lại 3 file
+python3 tools/sync-lists.py --check  # CI: báo lỗi nếu lệch
+
+bash tools/check.sh                  # bash, JSON, đồng bộ, bất biến guard, link
+pwsh -NoProfile -File windows/tests/selftest.ps1   # self-test lớp Windows
+```
+
+CI chạy mỗi lần push và mỗi thứ Hai hằng tuần (kiểm tra nguồn blocklist còn
+hoạt động). Badge ở đầu README là trạng thái lần chạy gần nhất.
+
+## Ví dụ kết quả kiểm tra (`./status.sh`)
+
+Số liệu dưới đây là ví dụ từ một máy đã cài; địa chỉ IP và tên miền cụ thể thay
+đổi theo mạng và thời điểm.
 
 ```text
 === 1. Dịch vụ hệ thống ===

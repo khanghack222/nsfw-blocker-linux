@@ -345,6 +345,15 @@ function Set-DohDisabled {
     try { New-ItemProperty -Path $p -Name 'EnableAutoDoh' -Value 0 -PropertyType DWord -Force | Out-Null } catch { }
 }
 
+# Kiem tra truoc khi ghi, de guard khong ghi registry moi 5 phut (churn vo ich).
+function Test-DohDisabled {
+    $p = 'HKLM:\SYSTEM\CurrentControlSet\Services\Dnscache\Parameters'
+    try {
+        $v = (Get-ItemProperty -Path $p -Name 'EnableAutoDoh' -ErrorAction Stop).EnableAutoDoh
+        return ([int]$v -eq 0)
+    } catch { return $false }
+}
+
 function Get-BrowserPolicyRoots {
     return @(
         'HKLM:\SOFTWARE\Policies\Google\Chrome',

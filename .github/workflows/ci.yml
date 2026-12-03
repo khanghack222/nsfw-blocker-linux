@@ -5,26 +5,36 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  schedule:
+    - cron: '0 3 * * 1'   # thu 2 hang tuan: kiem tra nguon danh sach con song
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check bash syntax
+
+      - name: Kiem tra toan repo (bash, JSON, dong bo danh sach, bat bien guard, tai lieu)
+        run: bash tools/check.sh
+
+      - name: Self-test lop guard (PowerShell)
+        run: pwsh -NoProfile -File windows/tests/selftest.ps1
+
+  sources:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kiem tra nguon danh sach con hoat dong
         run: |
-          bash -n install.sh uninstall.sh status.sh lock.sh configs/update-adblock-dns
-      - name: Validate JSON files
-        run: |
-          python3 -c '
-          import json
-          for p in [
-              "configs/chromium/privacy-nsfw.json",
-              "configs/firefox/policies.json",
-              "chromium-extension/nsfw-search-guard/manifest.json",
-              "chromium-extension/nsfw-search-guard/rules.json",
-          ]:
-              with open(p) as f:
-                  json.load(f)
-              print("OK:", p)
-          '
+          set -euo pipefail
+          urls=(
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/dnsmasq/light.txt"
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/dnsmasq/nsfw.txt"
+            "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts"
+            "https://raw.githubusercontent.com/tiuxo/hosts/master/porn"
+          )
+          for u in "${urls[@]}"; do
+            code=$(curl -fsSL -o /dev/null -m 30 -w '%{http_code}' --retry 2 "$u" || true)
+            echo "$code $u"
+            [ "$code" = "200" ] || { echo "::error::Nguon danh sach chet: $u"; exit 1; }
+          done

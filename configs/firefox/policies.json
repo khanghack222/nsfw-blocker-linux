@@ -157,7 +157,22 @@
         "*://*.javfree.com/*",
         "*://*.javtiful.com/*",
         "*://*.sexviet.com/*",
-        "*://*.phe18.com/*"
+        "*://*.phe18.com/*",
+        "*://*.dns.google/*",
+        "*://*.dns.google.com/*",
+        "*://*.cloudflare-dns.com/*",
+        "*://*.mozilla.cloudflare-dns.com/*",
+        "*://*.security.cloudflare-dns.com/*",
+        "*://*.chrome.cloudflare-dns.com/*",
+        "*://*.dns.quad9.net/*",
+        "*://*.dns.adguard-dns.com/*",
+        "*://*.doh.opendns.com/*",
+        "*://*.dns.nextdns.io/*",
+        "*://*.doh.cleanbrowsing.org/*",
+        "*://*.adult/*",
+        "*://*.porn/*",
+        "*://*.sex/*",
+        "*://*.xxx/*"
       ]
     }
   }

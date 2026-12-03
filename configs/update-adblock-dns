@@ -17,7 +17,7 @@ NSFW_SOURCES=(
 fetch_and_merge_domains() {
   local dest="$1"
   shift
-  local raw_dir merged tmp
+  local raw_dir tmp
   raw_dir="$(mktemp -d /tmp/nsfw-merge.XXXXXX)"
   tmp="$(mktemp /tmp/nsfw-dnsmasq.XXXXXX)"
   trap 'rm -rf "${raw_dir}" "${tmp}"' RETURN

@@ -139,17 +139,27 @@ windows/
 └── config/domains.txt     # 114 domain, sinh từ bản Linux
 ```
 
-## Kiểm thử đã chạy
+## Kiểm thử
 
-- Parse toàn bộ `.ps1` bằng parser của PowerShell 7.4 — sạch.
-- Logic trạng thái (chạy trên Linux với backend file, `NSFWGUARD_STATE_FILE`):
-  ký/đọc, sửa state → fail-open, đọc từ replica, phạt +1 ngày, cooldown,
-  trần phạt 7 ngày, trần khóa 365 ngày, hết hạn → mở, lùi đồng hồ → chặn,
-  token hash ổn định — **20/20 pass**.
-- Hosts: giữ nguyên dòng của người dùng, idempotent qua nhiều lần ghi, gỡ sạch
-  marker — **20/20 pass**.
-- Lọc danh sách domain: chuẩn hóa chữ thường, cắt khoảng trắng, loại URL/rác
-  — pass.
+```powershell
+pwsh -NoProfile -File windows\tests\selftest.ps1
+```
+
+Self-test chạy trong thư mục tạm với backend file — không chạm registry, hosts,
+DNS hay firewall thật. Nó kiểm tra: ký/đọc trạng thái, sửa state → fail-open,
+bản sao dự phòng, phạt +1 ngày, cooldown, trần phạt 7 ngày, trần khóa 365 ngày,
+hết hạn → mở, lùi đồng hồ → chặn, hosts giữ nguyên dòng người dùng, idempotent,
+gỡ sạch marker, lọc danh sách, hash token.
+
+Danh sách domain sinh từ `configs/update-adblock-dns` bằng
+`python3 tools/sync-lists.py` (nguồn duy nhất); `tools/check.sh` kiểm tra ba
+file luôn đồng bộ.
+
+## Kiểm thử đã chạy trong repo
+
+- Parse toàn bộ `.ps1` bằng parser PowerShell 7.4 — sạch (CI cũng chạy).
+- `windows/tests/selftest.ps1` — **toàn bộ pass**.
+- `tools/check.sh` — bash, JSON, đồng bộ danh sách, bất biến guard, link — pass.
 
 Chưa chạy được trên máy Windows thật trong môi trường này: phần gọi
 `Get-NetAdapter`, `New-NetFirewallRule`, `Register-ScheduledTask`,

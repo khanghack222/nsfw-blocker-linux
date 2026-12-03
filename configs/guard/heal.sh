@@ -46,10 +46,9 @@ ANCHOR_INTERVAL=60        # kiem tra neo/nft moi 60 giay
 MAX_SEEN_WRITE_GAP=300    # chi ghi MAX_SEEN khi lech qua 5 phut
 UPDATER_COOLDOWN=1800     # cap nhat lai danh sach DNS toi da 1 lan/30 phut
 
-# --- nguong toi thieu cho danh sach DNS sinh tu dong ------------------------
-DNS_MIN_STRICT=100
-DNS_MIN_MULTI=5000
-DNS_MIN_ADBLOCK=1000
+# Nguong toi thieu cua 3 danh sach DNS sinh tu dong nam trong
+# "${GUARD_STATE}/managed.list" (harden.sh ghi: duong dan|so dong toi thieu).
+# Khong khai bao lai o day de chi co mot nguon.
 
 QUIET=0
 ERRORS=0
@@ -77,11 +76,15 @@ stamp_path() {
 }
 
 ensure_state() {
+  # mkdir -p roi chmod: "-m" cua install chi ap cho thu muc sau cung.
   if [ ! -d "${GUARD_STATE}" ]; then
-    mkdir -p -m 700 "${GUARD_STATE}" 2>/dev/null || return 1
+    mkdir -p "${GUARD_STATE}" 2>/dev/null || return 1
   fi
   chmod 700 "${GUARD_STATE}" 2>/dev/null || true
-  [ -d "${STAMP_DIR}" ] || mkdir -p -m 700 "${STAMP_DIR}" 2>/dev/null || true
+  if [ ! -d "${STAMP_DIR}" ]; then
+    mkdir -p "${STAMP_DIR}" 2>/dev/null || true
+  fi
+  chmod 700 "${STAMP_DIR}" 2>/dev/null || true
 }
 
 # ---------------------------------------------------------------------------

@@ -1,7 +1,6 @@
 # Danh sach ten mien chan cho Windows (hosts + policy).
-# Sinh tu configs/networkmanager/dnsmasq 98-nsfw-strict.conf, bo cac dong
-# host-record vi Windows khong ho tro ghim IP qua hosts.
-# Moi dong mot ten mien, KHONG co http://, KHONG co duong dan.
+# Sinh tu dong boi tools/sync-lists.py tu configs/update-adblock-dns.
+# Khong sua tay. Moi dong mot ten mien, KHONG co http://, KHONG co duong dan.
 bangbros.com
 beeg.com
 bongacams.com
@@ -80,11 +79,11 @@ sextop1.vip
 sexviet.com
 spankbang.com
 stripchat.com
-thiendia88.com
 thiendia.cc
 thiendia.com
 thiendia.net
 thiendia.org
+thiendia88.com
 tube8.com
 txxx.com
 viet69.cc

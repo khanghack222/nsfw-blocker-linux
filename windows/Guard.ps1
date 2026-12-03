@@ -105,15 +105,21 @@ if ($domains.Count -ge 50) {
     $policyOk = $true
     foreach ($p in (Get-BrowserPolicyRoots)) {
         if (-not (Test-Path $p)) { $policyOk = $false; break }
-        $v = (Get-ItemProperty -Path $p -Name 'URLBlocklist' -ErrorAction SilentlyContinue).URLBlocklist
-        if ($null -eq $v -or @($v).Count -lt $domains.Count) { $policyOk = $false; break }
+        $v = @((Get-ItemProperty -Path $p -Name 'URLBlocklist' -ErrorAction SilentlyContinue).URLBlocklist)
+        # domains + 4 TLD (*.porn/*.sex/*.xxx/*.adult)
+        if ($v.Count -lt ($domains.Count + 4)) { $policyOk = $false; break }
+        if (-not ($v -contains '*.porn')) { $policyOk = $false; break }
     }
     if (-not $policyOk) {
         Set-BrowserPolicies -Domains $domains
         Write-GuardLog 'policy trinh duyet thieu — da cai lai.' 'WARN'
         $tamper++
     }
-    Set-DohDisabled
+    if (-not (Test-DohDisabled)) {
+        Set-DohDisabled
+        Write-GuardLog 'DoH bi bat lai — da tat.' 'WARN'
+        $tamper++
+    }
 }
 
 # --- 4. Firefox -------------------------------------------------------------
@@ -124,6 +130,12 @@ foreach ($base in @($env:ProgramFiles, ${env:ProgramFiles(x86)})) {
     if (-not (Test-Path (Split-Path $dist -Parent))) { continue }
     $pf = Join-Path $dist 'policies.json'
     if (-not (Test-Path $pf)) { $ffMissing = $true; break }
+    # Kiem tra noi dung: file ton tai nhung bi ghi de = policy da mat.
+    $ffText = Get-Content -Path $pf -Raw -ErrorAction SilentlyContinue
+    if ("$ffText" -notmatch 'pornhub\.com' -or "$ffText" -notmatch 'WebsiteFilter') {
+        $ffMissing = $true
+        break
+    }
 }
 if ($ffMissing) {
     Set-FirefoxPolicies -Domains $domains
