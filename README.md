@@ -40,6 +40,28 @@ sudo ./install.sh
 sudo ./uninstall.sh
 ```
 
+## Kết quả kiểm tra thực tế (`./status.sh`)
+
+```text
+=== 1. Dịch vụ hệ thống ===
+  NetworkManager:              active
+  nftables:                    active
+  adblock-dns-update.timer:    active
+=== 2. Kiểm tra DNS 18+ & SafeSearch (@127.0.0.1) ===
+  pornhub.com          -> NXDOMAIN
+  xvideos.com          -> NXDOMAIN
+  vlxx.dev             -> NXDOMAIN
+  test.porn            -> NXDOMAIN
+  dns.google           -> NXDOMAIN
+  www.google.com       -> NOERROR    216.239.38.120
+  youtube.com          -> NOERROR    142.250.199.238
+=== 3. Kiểm tra chống vượt rào DNS trực tiếp (@8.8.8.8) ===
+;; communications error to 8.8.8.8#53: connection refused
+```
+
+- Khi tìm kiếm từ khóa 18+ trên Google/YouTube trong Chromium: trả về **`ERR_BLOCKED_BY_CLIENT`** trước khi gửi request ra mạng.
+- Xem thêm bộ danh sách chặn tên miền Việt Nam dùng cho Pi-hole / AdGuard Home / OpenWrt: [khanghack222/vn-blocklist](https://github.com/khanghack222/vn-blocklist).
+
 ## Lưu ý về tài khoản Google / Gmail
 
 Chính sách trên máy Linux không thể tự xóa dữ liệu đã đồng bộ sẵn trên máy chủ Google. Nếu trước đó có đồng bộ qua tài khoản Gmail, hãy vào `https://myactivity.google.com/activitycontrols` để tắt **Hoạt động trên web và ứng dụng** (*Web & App Activity*) và xóa hoạt động cũ nếu cần.
