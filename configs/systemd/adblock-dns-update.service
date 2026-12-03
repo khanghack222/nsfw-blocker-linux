@@ -1,0 +1,7 @@
+[Unit]
+Description=Update HaGeZi DNS AdBlock list for NetworkManager dnsmasq
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/update-adblock-dns

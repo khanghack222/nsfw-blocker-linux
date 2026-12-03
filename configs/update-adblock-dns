@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+update_list() {
+  local url="$1"
+  local dest="$2"
+  local tmp
+  tmp=$(mktemp /tmp/hagezi-dnsmasq.XXXXXX)
+  trap 'rm -f "${tmp}"' RETURN
+  curl -fsSL -m 30 -o "${tmp}" "${url}"
+  /usr/sbin/dnsmasq --test --conf-file="${tmp}" >/dev/null
+  mv "${tmp}" "${dest}"
+  chmod 644 "${dest}"
+}
+
+write_strict_rules() {
+  local dest="/etc/NetworkManager/dnsmasq.d/98-nsfw-strict.conf"
+  local tmp bing_ip ddg_ip
+  tmp=$(mktemp /tmp/nsfw-strict.XXXXXX)
+  trap 'rm -f "${tmp}"' RETURN
+
+  bing_ip=$(dig +short +time=3 +tries=1 strict.bing.com @1.1.1.3 | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)
+  ddg_ip=$(dig +short +time=3 +tries=1 safe.duckduckgo.com @1.1.1.3 | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)
+
+  cat >"${tmp}" <<'RULES'
+# Block adult top-level domains
+local=/porn/
+local=/sex/
+local=/xxx/
+local=/adult/
+
+# Strict explicit adult & Vietnamese 18+ domains
+local=/pornhub.com/
+local=/pornhub.org/
+local=/xvideos.com/
+local=/xvideos.red/
+local=/xvideos.es/
+local=/xnxx.com/
+local=/xnxx.tv/
+local=/xnxx.es/
+local=/xhamster.com/
+local=/xhamster.desi/
+local=/youporn.com/
+local=/redtube.com/
+local=/tube8.com/
+local=/spankbang.com/
+local=/eporner.com/
+local=/beeg.com/
+local=/txxx.com/
+local=/hclips.com/
+local=/tnaflix.com/
+local=/motherless.com/
+local=/brazzers.com/
+local=/bangbros.com/
+local=/realitykings.com/
+local=/naughtyamerica.com/
+local=/onlyfans.com/
+local=/chaturbate.com/
+local=/stripchat.com/
+local=/bongacams.com/
+local=/livejasmin.com/
+local=/cam4.com/
+local=/missav.com/
+local=/missav.ws/
+local=/missav.ai/
+local=/missav.live/
+local=/javhd.com/
+local=/javbus.com/
+local=/javlibrary.com/
+local=/nhentai.net/
+local=/nhentai.to/
+local=/nhentai.xxx/
+local=/hanime.tv/
+local=/rule34.xxx/
+local=/e-hentai.org/
+local=/exhentai.org/
+local=/hentaivn.net/
+local=/hentaivn.tv/
+local=/hentaivn.moe/
+local=/vlxx.com/
+local=/vlxx.dev/
+local=/vlxx.tv/
+local=/vlxx.net/
+local=/vlxx.cc/
+local=/vlxx.vip/
+local=/vlxx.org/
+local=/vlxx.co/
+local=/vlxx.top/
+local=/vlxx.xyz/
+local=/sextop1.com/
+local=/sextop1.net/
+local=/sextop1.cc/
+local=/sextop1.vip/
+local=/phimsex.com/
+local=/thiendia.com/
+local=/thiendia88.com/
+local=/lauxanh.org/
+
+# Block DoH endpoints to prevent DNS filter bypass
+local=/dns.google/
+local=/dns.google.com/
+local=/cloudflare-dns.com/
+local=/mozilla.cloudflare-dns.com/
+local=/security.cloudflare-dns.com/
+local=/chrome.cloudflare-dns.com/
+local=/dns.quad9.net/
+local=/dns.adguard-dns.com/
+local=/doh.opendns.com/
+local=/dns.nextdns.io/
+local=/doh.cleanbrowsing.org/
+
+# Enforce Google SafeSearch VIP
+host-record=www.google.com,216.239.38.120
+host-record=google.com,216.239.38.120
+host-record=www.google.com.vn,216.239.38.120
+host-record=google.com.vn,216.239.38.120
+RULES
+
+  if [ -n "${bing_ip}" ]; then
+    echo "host-record=www.bing.com,${bing_ip}" >>"${tmp}"
+    echo "host-record=bing.com,${bing_ip}" >>"${tmp}"
+  fi
+  if [ -n "${ddg_ip}" ]; then
+    echo "host-record=duckduckgo.com,${ddg_ip}" >>"${tmp}"
+    echo "host-record=www.duckduckgo.com,${ddg_ip}" >>"${tmp}"
+  fi
+
+  /usr/sbin/dnsmasq --test --conf-file="${tmp}" >/dev/null
+  mv "${tmp}" "${dest}"
+  chmod 644 "${dest}"
+}
+
+write_strict_rules
+update_list "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/dnsmasq/light.txt" \
+  "/etc/NetworkManager/dnsmasq.d/99-hagezi-adblock.conf"
+update_list "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/dnsmasq/nsfw.txt" \
+  "/etc/NetworkManager/dnsmasq.d/99-hagezi-nsfw.conf"
+
+systemctl reload-or-restart NetworkManager

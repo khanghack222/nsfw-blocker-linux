@@ -1,0 +1,1602 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "pornhub",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "xvideos",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "xnxx",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "vlxx",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "sextop1",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "phimsex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "truyensex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "anhsex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "clip18",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "phim18",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "xhamster",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "missav",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "nhentai",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "hentai",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "hanime",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "rule34",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "e-hentai",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "exhentai",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "thiendia",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "lauxanh",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "chaturbate",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "stripchat",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "bongacams",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "livejasmin",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "brazzers",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "bangbros",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "realitykings",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "naughtyamerica",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "youporn",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "redtube",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "tube8",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "spankbang",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "eporner",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "javhd",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "javbus",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "javlibrary",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "onlyfans",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "phim+sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "phim%20sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 40,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "web+sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 41,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "web%20sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 42,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "clip+sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 43,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "clip%20sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 44,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "anh+sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 45,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "anh%20sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 46,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "truyen+sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 47,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "truyen%20sex",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 48,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "sex+viet",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 49,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "sex%20viet",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 50,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "sex+hay",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 51,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "sex%20hay",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 52,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "sex+hd",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 53,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "sex%20hd",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 54,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "phim+18%2b",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 55,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "phim%2018%2b",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 56,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "phim+nguoi+lon",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 57,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "phim%20nguoi%20lon",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 58,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "clip+nong",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 59,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "clip%20nong",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 60,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "gaigu",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 61,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "gai+goi",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 62,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "gai%20goi",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 63,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "khieu+dam",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 64,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "khieu%20dam",
+      "isUrlFilterCaseSensitive": false,
+      "requestDomains": [
+        "google.com",
+        "google.com.vn",
+        "bing.com",
+        "duckduckgo.com",
+        "youtube.com",
+        "yahoo.com",
+        "coccoc.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "xmlhttprequest"
+      ]
+    }
+  }
+]

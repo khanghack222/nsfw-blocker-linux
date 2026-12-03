@@ -1,0 +1,117 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DontCheckDefaultBrowser": true,
+    "FirefoxHome": {
+      "Pocket": false,
+      "SponsoredPocket": false,
+      "SponsoredTopSites": false,
+      "Snippets": false,
+      "Highlights": false
+    },
+    "3rdparty": {
+      "Extensions": {
+        "uBlock0@raymondhill.net": {
+          "adminSettings": "{\"userSettings\": {\"autoUpdate\": true, \"suspendUntilListsAreLoaded\": true, \"cnameUncloakEnabled\": true, \"hyperlinkAuditingDisabled\": true, \"prefetchingDisabled\": true, \"advancedUserEnabled\": true}, \"hostnameSwitchesString\": \"no-csp-reports: * true\\nno-large-media: behind-the-scene false\"}",
+          "toOverwrite": {
+            "filterLists": [
+              "user-filters",
+              "ublock-filters",
+              "ublock-badware",
+              "ublock-privacy",
+              "ublock-unbreak",
+              "ublock-quick-fixes",
+              "ublock-experimental",
+              "easylist",
+              "easyprivacy",
+              "urlhaus-1",
+              "plowe-0",
+              "VIE-1",
+              "adguard-spyware-url",
+              "adguard-cookies",
+              "adguard-popup-overlays",
+              "adguard-other-annoyances",
+              "ublock-annoyances"
+            ]
+          }
+        }
+      }
+    },
+    "DNSOverHTTPS": {
+      "Enabled": false,
+      "Locked": true
+    },
+    "DisableFormHistory": true,
+    "SanitizeOnShutdown": {
+      "History": true,
+      "Downloads": true,
+      "FormData": true,
+      "Cache": true,
+      "Cookies": false,
+      "Sessions": false,
+      "Locked": true
+    },
+    "WebsiteFilter": {
+      "Block": [
+        "*://*.pornhub.com/*",
+        "*://*.pornhub.org/*",
+        "*://*.xvideos.com/*",
+        "*://*.xvideos.red/*",
+        "*://*.xvideos.es/*",
+        "*://*.xnxx.com/*",
+        "*://*.xnxx.tv/*",
+        "*://*.xnxx.es/*",
+        "*://*.xhamster.com/*",
+        "*://*.xhamster.desi/*",
+        "*://*.youporn.com/*",
+        "*://*.redtube.com/*",
+        "*://*.tube8.com/*",
+        "*://*.spankbang.com/*",
+        "*://*.eporner.com/*",
+        "*://*.beeg.com/*",
+        "*://*.txxx.com/*",
+        "*://*.onlyfans.com/*",
+        "*://*.chaturbate.com/*",
+        "*://*.stripchat.com/*",
+        "*://*.bongacams.com/*",
+        "*://*.livejasmin.com/*",
+        "*://*.cam4.com/*",
+        "*://*.brazzers.com/*",
+        "*://*.bangbros.com/*",
+        "*://*.missav.com/*",
+        "*://*.missav.ws/*",
+        "*://*.missav.ai/*",
+        "*://*.missav.live/*",
+        "*://*.javhd.com/*",
+        "*://*.javbus.com/*",
+        "*://*.javlibrary.com/*",
+        "*://*.nhentai.net/*",
+        "*://*.nhentai.to/*",
+        "*://*.nhentai.xxx/*",
+        "*://*.hanime.tv/*",
+        "*://*.rule34.xxx/*",
+        "*://*.e-hentai.org/*",
+        "*://*.exhentai.org/*",
+        "*://*.hentaivn.net/*",
+        "*://*.hentaivn.tv/*",
+        "*://*.hentaivn.moe/*",
+        "*://*.vlxx.com/*",
+        "*://*.vlxx.dev/*",
+        "*://*.vlxx.tv/*",
+        "*://*.vlxx.net/*",
+        "*://*.vlxx.cc/*",
+        "*://*.vlxx.vip/*",
+        "*://*.sextop1.com/*",
+        "*://*.sextop1.net/*",
+        "*://*.sextop1.cc/*",
+        "*://*.sextop1.vip/*",
+        "*://*.phimsex.com/*",
+        "*://*.thiendia.com/*",
+        "*://*.thiendia88.com/*",
+        "*://*.lauxanh.org/*"
+      ]
+    }
+  }
+}
