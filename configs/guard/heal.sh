@@ -44,6 +44,7 @@ PENALTY_COOLDOWN=300      # 5 phut mot su kien, khong phat don lien tuc
 CLOCK_SKEW=900            # lui dong ho qua 15 phut = coi la gian lan
 ANCHOR_INTERVAL=60        # kiem tra neo/nft moi 60 giay
 MAX_SEEN_WRITE_GAP=300    # chi ghi MAX_SEEN khi lech qua 5 phut
+UPDATER_COOLDOWN=1800     # cap nhat lai danh sach DNS toi da 1 lan/30 phut
 
 # --- nguong toi thieu cho danh sach DNS sinh tu dong ------------------------
 DNS_MIN_STRICT=100
@@ -343,12 +344,34 @@ check_managed() {
     fi
   done <"${MANAGED_LIST}"
   if [ "${bad}" -eq 1 ]; then
-    if [ -x /usr/local/sbin/update-adblock-dns ]; then
-      log warning "chay lai trinh cap nhat danh sach DNS"
-      timeout 180 /usr/local/sbin/update-adblock-dns >>"${STATE_LOG}" 2>&1 || true
-    fi
+    run_updater
     return 1
   fi
+  return 0
+}
+
+# Chi chay lai trinh cap nhat toi da 1 lan/30 phut, va khong chay chong nhau.
+# Neu khong co chan nay, mot may mat mang se lien tuc tai danh sach moi 5 giay.
+run_updater() {
+  local now last stamp lock
+  now="$(date +%s)"
+  stamp="${GUARD_STATE}/last_updater"
+  last=0
+  [ -r "${stamp}" ] && last="$(cat "${stamp}" 2>/dev/null || echo 0)"
+  [ -n "${last}" ] || last=0
+  if [ $((now - last)) -lt "${UPDATER_COOLDOWN}" ] && [ $((now - last)) -ge 0 ]; then
+    return 0
+  fi
+  [ -x /usr/local/sbin/update-adblock-dns ] || return 0
+
+  lock="${GUARD_STATE}/.updater.lock"
+  exec 8>"${lock}" 2>/dev/null || return 0
+  flock -n 8 || { exec 8>&-; return 0; }
+
+  printf '%s' "${now}" >"${stamp}" 2>/dev/null || true
+  log warning "chay lai trinh cap nhat danh sach DNS"
+  timeout 180 /usr/local/sbin/update-adblock-dns >>"${STATE_LOG}" 2>&1 || true
+  exec 8>&-
   return 0
 }
 
@@ -406,9 +429,15 @@ check_cron() {
 
 check_nft() {
   have nft || return 0
-  if ! nft list ruleset 2>/dev/null | grep -q 'dport 853'; then
-    log warning "ruleset nftables bi go, nap lai"
+  # Chi quan tam bang cua minh. Neu bang bi go -> nap lai tu file cau hinh
+  # (file nay chi xoa/tao inet nsfw_guard, khong dung toi docker/libvirt/vpn).
+  if ! nft list chain inet nsfw_guard output >/dev/null 2>&1; then
+    log warning "bang nsfw_guard bi go, nap lai"
     nft -f /etc/nftables.conf 2>/dev/null || log err "nap lai nftables that bai"
+    ERRORS=$((ERRORS + 1))
+  elif ! nft list chain inet nsfw_guard output 2>/dev/null | grep -q 'dport 853'; then
+    log warning "quy tac chan DoT bi xoa, nap lai"
+    nft -f /etc/nftables.conf 2>/dev/null || true
     ERRORS=$((ERRORS + 1))
   fi
   systemctl is-active --quiet nftables 2>/dev/null || systemctl start nftables >/dev/null 2>&1 || true
@@ -427,6 +456,8 @@ check_networkmanager() {
 # ---------------------------------------------------------------------------
 enforce_attrs() {
   [ -f "${IMMUTABLE_MARK}" ] || return 0
+  # APT/dpkg dang cai goi: khong khoa lai, neu khong se lam vo goi he thong.
+  [ -e /run/nsfw-guard.attrs.hold ] && return 0
   local p
   if [ -r "${PINNED_LIST}" ]; then
     while IFS= read -r p; do

@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# nsfw-guard — bat/tat co bat bien (chattr +i) quanh cac thao tac goi.
+#
+# Ly do ton tai: /etc/nftables.conf va vai file khac la conffile cua goi he
+# thong. Neu de chattr +i trong luc apt/dpkg nang cap, dpkg khong ghi duoc
+# va co the vo trang thai goi. APT se goi script nay truoc/sau moi thao tac
+# cai dat (xem /etc/apt/apt.conf.d/99-nsfw-guard-immutable).
+set -uo pipefail
+
+GUARD_STATE="/var/lib/.nsfw-guard"
+GUARD_HOME="/usr/lib/.nsfw-guard"
+PINNED_LIST="${GUARD_STATE}/pinned.list"
+DIR_LIST="${GUARD_STATE}/immutable.dirs"
+MARKER="${GUARD_STATE}/immutable.on"
+HOLD="/run/nsfw-guard.attrs.hold"
+
+apply_lock() {
+  [ -f "${MARKER}" ] || return 0
+  [ -r "${PINNED_LIST}" ] || return 0
+  local p
+  while IFS= read -r p; do
+    [ -n "${p}" ] && [ -e "${p}" ] && chattr +i "${p}" 2>/dev/null || true
+  done <"${PINNED_LIST}"
+  if [ -r "${DIR_LIST}" ]; then
+    while IFS= read -r p; do
+      [ -n "${p}" ] && [ -d "${p}" ] && chattr +i "${p}" 2>/dev/null || true
+    done <"${DIR_LIST}"
+  fi
+  for p in "${GUARD_STATE}/sealed.tar.gz" "${GUARD_STATE}/sealed.sha256" \
+    "${GUARD_STATE}/.key" "${GUARD_HOME}/.key" \
+    "${GUARD_STATE}/lock.replica" "${GUARD_STATE}/lock.sig" \
+    "/etc/nsfw-blocker.lock" "/etc/cron.d/nsfw-guard"; do
+    [ -e "${p}" ] && chattr +i "${p}" 2>/dev/null || true
+  done
+}
+
+release_lock() {
+  [ -r "${PINNED_LIST}" ] || return 0
+  local p
+  while IFS= read -r p; do
+    [ -n "${p}" ] && chattr -i "${p}" 2>/dev/null || true
+  done <"${PINNED_LIST}"
+  if [ -r "${DIR_LIST}" ]; then
+    while IFS= read -r p; do
+      [ -n "${p}" ] && chattr -i "${p}" 2>/dev/null || true
+    done <"${DIR_LIST}"
+  fi
+  for p in "${GUARD_STATE}/sealed.tar.gz" "${GUARD_STATE}/sealed.sha256" \
+    "${GUARD_STATE}/.key" "${GUARD_HOME}/.key" \
+    "${GUARD_STATE}/lock.replica" "${GUARD_STATE}/lock.sig" \
+    "/etc/nsfw-blocker.lock" "/etc/cron.d/nsfw-guard"; do
+    [ -e "${p}" ] && chattr -i "${p}" 2>/dev/null || true
+  done
+}
+
+case "${1:-}" in
+  unlock)
+    release_lock
+    # giu cua trong 1 gio: du rong cho moi goi cai lai; het gio thi tu khoa lai
+    : >"${HOLD}" 2>/dev/null || true
+    touch -d '+1 hour' "${HOLD}" 2>/dev/null || true
+    exit 0
+    ;;
+  lock)
+    rm -f "${HOLD}" 2>/dev/null || true
+    apply_lock
+    exit 0
+    ;;
+  status)
+    [ -f "${MARKER}" ] && echo "bat bien: BAT" || echo "bat bien: TAT"
+    [ -f "${HOLD}" ] && echo "dang mo khoa cho goi cai: CO" || echo "dang mo khoa cho goi cai: KHONG"
+    exit 0
+    ;;
+  *)
+    echo "Cach dung: $0 {unlock|lock|status}" >&2
+    exit 1
+    ;;
+esac

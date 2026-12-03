@@ -85,6 +85,11 @@ echo "[0/5] Gỡ lớp bảo vệ (nsfw-guard)..."
 systemctl disable --now nsfw-guard.timer nsfw-guard.service >/dev/null 2>&1 || true
 systemctl stop nsfw-guard-heal.service >/dev/null 2>&1 || true
 
+# mo khoa bat bien truoc khi go, va go moc APT
+[ -x "${GUARD_HOME}/attrs" ] && "${GUARD_HOME}/attrs" unlock >/dev/null 2>&1 || true
+rm -f /etc/apt/apt.conf.d/99-nsfw-guard-immutable
+rm -f /run/nsfw-guard.attrs.hold
+
 if [ -r "${PINNED_LIST}" ]; then
   while IFS= read -r p; do
     [ -n "${p}" ] && chattr -i "${p}" 2>/dev/null || true
@@ -157,7 +162,17 @@ rm -f /etc/chromium/policies/managed/privacy-nsfw.json \
       /etc/brave/policies/managed/privacy-nsfw.json
 rm -rf /usr/share/chromium/extensions/nsfw-search-guard
 
-echo "[4/5] Gỡ policy Firefox..."
+echo "[4/5] Gỡ policy Firefox & khôi phục systemd-resolved..."
 rm -f /etc/firefox/policies/policies.json /etc/firefox-esr/policies/policies.json
+
+# Nếu lúc cài đã tắt DNSStubListener thì phải bật lại, không thì máy có thể
+# mất DNS sau khi gỡ (resolv.conf vẫn trỏ 127.0.0.53 mà stub đã tắt).
+if [ -f /etc/systemd/resolved.conf.d/99-nsfw-dnsmasq.conf ]; then
+  rm -f /etc/systemd/resolved.conf.d/99-nsfw-dnsmasq.conf
+  if systemctl is-enabled --quiet systemd-resolved 2>/dev/null; then
+    systemctl restart systemd-resolved || true
+    echo "  Đã bật lại DNSStubListener của systemd-resolved."
+  fi
+fi
 
 echo "[5/5] Gỡ hoàn tất. Khởi động lại trình duyệt để áp dụng."

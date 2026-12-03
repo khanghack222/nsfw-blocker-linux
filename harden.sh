@@ -57,7 +57,7 @@ install -d -m 700 "${GUARD_STATE}"
 install -d -m 700 "${STAMP_DIR}"
 install -d -m 755 "${GUARD_HOME}/units"
 
-for f in heal.sh guard-daemon.sh; do
+for f in heal.sh guard-daemon.sh attrs; do
   install -m 755 "${SRC_GUARD}/${f}" "${GUARD_HOME}/${f}"
 done
 install -m 755 "${SRC_GUARD}/nsfw-recovery" /usr/local/sbin/nsfw-recovery
@@ -108,6 +108,7 @@ add_pin "/usr/local/sbin/update-adblock-dns"
 add_pin "/usr/local/sbin/nsfw-recovery"
 add_pin "${GUARD_HOME}/heal.sh"
 add_pin "${GUARD_HOME}/guard-daemon.sh"
+add_pin "${GUARD_HOME}/attrs"
 add_pin "${UNIT_DIR}/nsfw-guard.service"
 add_pin "${UNIT_DIR}/nsfw-guard.timer"
 add_pin "${UNIT_DIR}/nsfw-guard-heal.service"
@@ -181,6 +182,18 @@ fi
 rm -f "${immtest}"
 
 echo "[8/8] Bat service, timer, cron va chay tu kiem tra..."
+# Moc APT: mo khoa bat bien truoc khi dpkg ghi file, khoa lai sau khi xong.
+# Khong co moc nay, nang cap goi se that bai va co the lam vo dpkg.
+if [ -d /etc/apt/apt.conf.d ]; then
+  cat >/etc/apt/apt.conf.d/99-nsfw-guard-immutable <<'APTCONF'
+// Mo chattr +i quanh thao tac goi de dpkg/apt khong bi vo.
+DPkg::Pre-Invoke { "/usr/lib/.nsfw-guard/attrs unlock || true"; };
+DPkg::Post-Invoke { "/usr/lib/.nsfw-guard/attrs lock || true"; };
+APTCONF
+  chmod 644 /etc/apt/apt.conf.d/99-nsfw-guard-immutable
+  ok "moc APT: tu mo khoa bat bien khi nang cap goi"
+fi
+
 {
   printf '# neo du phong cho nsfw-guard\n'
   printf 'SHELL=/bin/bash\n'

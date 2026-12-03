@@ -44,9 +44,12 @@ install_deps() {
 install_deps
 
 echo "[2/7] Xử lý xung đột systemd-resolved (nếu có) & cấu hình NetworkManager + dnsmasq..."
+RESOLVED_DROPIN="/etc/systemd/resolved.conf.d/99-nsfw-dnsmasq.conf"
+RESOLVED_TOUCHED=0
 if systemctl is-active --quiet systemd-resolved 2>/dev/null; then
   install -d -m 755 /etc/systemd/resolved.conf.d
-  printf "[Resolve]\nDNSStubListener=no\n" >/etc/systemd/resolved.conf.d/99-nsfw-dnsmasq.conf
+  printf "[Resolve]\nDNSStubListener=no\n" >"${RESOLVED_DROPIN}"
+  RESOLVED_TOUCHED=1
   systemctl restart systemd-resolved || true
 fi
 
@@ -97,6 +100,31 @@ if [ -x "${REPO_DIR}/harden.sh" ]; then
   bash "${REPO_DIR}/harden.sh" || echo "Cảnh báo: cài lớp bảo vệ thất bại, các lớp chặn vẫn hoạt động bình thường."
 else
   echo "Cảnh báo: không tìm thấy harden.sh, bỏ qua lớp bảo vệ."
+fi
+
+# --- Kiểm tra resolver còn sống, nếu không thì trả systemd-resolved về như cũ ---
+dns_alive() {
+  local st
+  st=$(dig +time=2 +tries=1 pornhub.com @127.0.0.1 2>/dev/null |
+    awk '/status:/{print $6}' | tr -d ',' || true)
+  [ -n "${st}" ] && [ "${st}" != "SERVFAIL" ] && [ "${st}" != "TIMEOUT" ]
+}
+
+if ! dns_alive; then
+  echo
+  echo "CẢNH BÁO: dnsmasq cục bộ không trả lời trên 127.0.0.1 — đang tự khôi phục DNS."
+  if [ "${RESOLVED_TOUCHED:-0}" -eq 1 ]; then
+    rm -f "${RESOLVED_DROPIN}"
+    systemctl restart systemd-resolved || true
+    echo "  -> đã bật lại DNSStubListener, máy không mất mạng."
+  fi
+  systemctl reload-or-restart NetworkManager || true
+  sleep 2
+  if dns_alive; then
+    echo "  -> DNS đã hồi phục, nhưng lớp chặn cục bộ có thể chưa hoạt động. Chạy lại ./status.sh để kiểm tra."
+  else
+    echo "  -> vẫn chưa có DNS. Kiểm tra: systemctl status NetworkManager dnsmasq; journalctl -u NetworkManager -n 50"
+  fi
 fi
 
 echo "Hoàn tất! Khởi động lại trình duyệt để áp dụng policy & extension mới."

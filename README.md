@@ -66,6 +66,22 @@ Cơ chế chống phá hoại:
 - **Chỉnh đồng hồ lùi để hết hạn sớm** → mốc `MAX_SEEN_EPOCH` chỉ tiến, lùi quá 15 phút bị ghi nhận và cộng 1 ngày phạt (tối đa 7 ngày).
 - **Sửa file khóa để đổi `UNLOCK_EPOCH`** → chữ ký HMAC không khớp, bị ghi đè từ bản đã ký.
 
+## An toàn khi cài đặt — cái gì **không** bị đụng
+
+Bộ script này chạm vào DNS, firewall và policy trình duyệt, nên các điểm sau được xử lý để không làm hỏng máy:
+
+- **Không `flush ruleset`.** Tường lửa chỉ dùng một bảng riêng `inet nsfw_guard`, tạo/xóa đúng bảng đó. Docker, libvirt, tailscale, wireguard, fail2ban của bạn giữ nguyên. (Có test: thêm bảng giả lập docker + rule NAT, nạp lại cấu hình 3 lần, bảng và rule vẫn còn.)
+- **Không phá dpkg/apt.** `/etc/nftables.conf` là conffile của gói `nftables`, nên `harden.sh` cài hook `/etc/apt/apt.conf.d/99-nsfw-guard-immutable`: trước mỗi thao tác gói thì bỏ `chattr +i`, xong thì khóa lại. Nếu không có hook này, `apt upgrade` sẽ gặp "Operation not permitted" và có thể làm hỏng trạng thái gói.
+- **Không để máy mất DNS.** Sau khi cài, `install.sh` kiểm tra dnsmasq có trả lời trên `127.0.0.1` không. Nếu không, nó **tự bật lại** `DNSStubListener` của `systemd-resolved` và reload NetworkManager. `uninstall.sh` cũng gỡ file đó và bật lại stub — trước đây file này bị bỏ sót khi gỡ.
+- **Không chặn nhầm tên miền phổ biến.** Danh sách sau khi cài (≈244.000 mục) được đối chiếu: không có `google.com`, `youtube.com`, `facebook.com`, `github.com`, `cloudflare.com`, `wikipedia.org`, `reddit.com`, `microsoft.com`, `apple.com`, `shopee.vn`, `zalo.me`, `vnexpress.net`... TLD trần bị chặn chỉ có 4: `.porn`, `.sex`, `.xxx`, `.adult`.
+- **Không tự khóa vĩnh viễn.** Đã mô tả ở mục trên: trần 365 ngày, phạt tối đa 7 ngày, fail-open khi trạng thái hỏng.
+- **Không làm chậm máy khi mất mạng.** Trình cập nhật danh sách có khóa `flock` và cooldown 30 phút — mất mạng thì nó không quay vòng tải lại mỗi 5 giây.
+
+Hai thứ vẫn có thể gây khó chịu, nói trước:
+
+- **DNS thượng nguồn bị ép về Cloudflare Family (`1.1.1.3`).** Nếu bạn dùng DNS nội bộ công ty, VPN có split-DNS, hoặc mạng phải qua captive portal, tên miền nội bộ sẽ không phân giải được. Gỡ `configs/networkmanager/15-family-dns.conf` trước khi cài nếu thuộc trường hợp đó.
+- **Danh sách adblock (≈80.000 mục) chặn cả tracker.** Vài tính năng của trang web (đăng nhập qua SDK, thanh toán nhúng) có thể hỏng. Đây là lựa chọn của repo, không phải của lớp `nsfw-guard`.
+
 ## Chế độ cai nghiện (`lock.sh`)
 
 ```bash
