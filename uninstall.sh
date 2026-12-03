@@ -30,16 +30,22 @@ fi
 
 TARGETS=(
   "${LOCK_FILE}"
+  "/etc/sudoers.d/99-nsfw-lock"
   "/etc/nftables.conf"
+  "/etc/NetworkManager/conf.d/00-use-dnsmasq.conf"
   "/etc/NetworkManager/conf.d/15-family-dns.conf"
   "/etc/NetworkManager/dnsmasq.d/98-nsfw-strict.conf"
+  "/etc/chromium/policies/managed/performance.json"
   "/etc/chromium/policies/managed/privacy-nsfw.json"
+  "/etc/firefox/policies/policies.json"
+  "/usr/share/chromium/extensions/nsfw-search-guard/manifest.json"
+  "/usr/share/chromium/extensions/nsfw-search-guard/bg.js"
   "/usr/share/chromium/extensions/nsfw-search-guard/rules.json"
 )
 for f in "${TARGETS[@]}"; do
   [ -f "${f}" ] && chattr -i "${f}" 2>/dev/null || true
 done
-rm -f "${LOCK_FILE}"
+rm -f "${LOCK_FILE}" /etc/sudoers.d/99-nsfw-lock
 
 echo "[1/4] Gỡ cấu hình chặn DNS 18+..."
 rm -f /etc/NetworkManager/conf.d/15-family-dns.conf \
