@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check bash syntax
+        run: |
+          bash -n install.sh uninstall.sh status.sh configs/update-adblock-dns
+      - name: Validate JSON files
+        run: |
+          python3 -c '
+          import json
+          for p in [
+              "configs/chromium/privacy-nsfw.json",
+              "configs/firefox/policies.json",
+              "chromium-extension/nsfw-search-guard/manifest.json",
+              "chromium-extension/nsfw-search-guard/rules.json",
+          ]:
+              with open(p) as f:
+                  json.load(f)
+              print("OK:", p)
+          '

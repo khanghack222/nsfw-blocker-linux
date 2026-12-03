@@ -8,7 +8,7 @@ update_list() {
   tmp=$(mktemp /tmp/hagezi-dnsmasq.XXXXXX)
   trap 'rm -f "${tmp}"' RETURN
   curl -fsSL -m 30 -o "${tmp}" "${url}"
-  /usr/sbin/dnsmasq --test --conf-file="${tmp}" >/dev/null
+  /usr/sbin/dnsmasq --test --conf-file="${tmp}" >/dev/null 2>&1 || dnsmasq --test --conf-file="${tmp}" >/dev/null
   mv "${tmp}" "${dest}"
   chmod 644 "${dest}"
 }
@@ -47,19 +47,14 @@ local=/spankbang.com/
 local=/eporner.com/
 local=/beeg.com/
 local=/txxx.com/
-local=/hclips.com/
-local=/tnaflix.com/
-local=/motherless.com/
-local=/brazzers.com/
-local=/bangbros.com/
-local=/realitykings.com/
-local=/naughtyamerica.com/
 local=/onlyfans.com/
 local=/chaturbate.com/
 local=/stripchat.com/
 local=/bongacams.com/
 local=/livejasmin.com/
 local=/cam4.com/
+local=/brazzers.com/
+local=/bangbros.com/
 local=/missav.com/
 local=/missav.ws/
 local=/missav.ai/
@@ -74,9 +69,6 @@ local=/hanime.tv/
 local=/rule34.xxx/
 local=/e-hentai.org/
 local=/exhentai.org/
-local=/hentaivn.net/
-local=/hentaivn.tv/
-local=/hentaivn.moe/
 local=/vlxx.com/
 local=/vlxx.dev/
 local=/vlxx.tv/
@@ -87,14 +79,60 @@ local=/vlxx.org/
 local=/vlxx.co/
 local=/vlxx.top/
 local=/vlxx.xyz/
+local=/vlxx.icu/
+local=/vlxx.live/
+local=/vlxx.pro/
 local=/sextop1.com/
 local=/sextop1.net/
 local=/sextop1.cc/
 local=/sextop1.vip/
+local=/sextop1.org/
+local=/sextop1.tv/
 local=/phimsex.com/
+local=/phimsex.net/
+local=/phimsex.org/
+local=/phimsex.tv/
+local=/phimsex.cc/
+local=/phimsex.vip/
+local=/viet69.com/
+local=/viet69.net/
+local=/viet69.cc/
+local=/viet69.tv/
+local=/viet69.vip/
+local=/viet69.org/
+local=/viet69.xyz/
+local=/heovl.com/
+local=/heovl.net/
+local=/heovl.cc/
+local=/heovl.tv/
+local=/heovl.vip/
+local=/gaigu.com/
+local=/gaigu.net/
+local=/gaigu.org/
+local=/gaigu.tv/
+local=/gaigu.cc/
+local=/gaigu.vip/
+local=/gaigu.xyz/
 local=/thiendia.com/
+local=/thiendia.org/
+local=/thiendia.net/
+local=/thiendia.cc/
 local=/thiendia88.com/
 local=/lauxanh.org/
+local=/lauxanh.com/
+local=/lauxanh.net/
+local=/lauxanh.cc/
+local=/lauxanh.vip/
+local=/hentaivn.net/
+local=/hentaivn.tv/
+local=/hentaivn.moe/
+local=/lxhentai.com/
+local=/sayhentai.net/
+local=/javhay.com/
+local=/javfree.com/
+local=/javtiful.com/
+local=/sexviet.com/
+local=/phe18.com/
 
 # Block DoH endpoints to prevent DNS filter bypass
 local=/dns.google/
@@ -125,7 +163,7 @@ RULES
     echo "host-record=www.duckduckgo.com,${ddg_ip}" >>"${tmp}"
   fi
 
-  /usr/sbin/dnsmasq --test --conf-file="${tmp}" >/dev/null
+  /usr/sbin/dnsmasq --test --conf-file="${tmp}" >/dev/null 2>&1 || dnsmasq --test --conf-file="${tmp}" >/dev/null
   mv "${tmp}" "${dest}"
   chmod 644 "${dest}"
 }
