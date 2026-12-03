@@ -1,0 +1,10 @@
+[Unit]
+Description=NSFW Guard — mot lan quet phuc hoi
+Documentation=https://github.com/khanghack222/nsfw-blocker-linux
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/.nsfw-guard/heal.sh --quiet
+TimeoutStartSec=300
+Nice=5

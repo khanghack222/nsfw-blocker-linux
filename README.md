@@ -33,12 +33,76 @@ sudo ./install.sh
    - Tắt lưu lịch sử duyệt web cục bộ (`SavingBrowserHistoryDisabled: true`, tự dọn khi thoát, tắt Chrome Sync).
 5. **Tiện ích `NSFW Search Guard` (MV3 `declarativeNetRequest`):**
    - Chặn truy vấn tìm kiếm từ khóa 18+ trên Google, YouTube, Bing, DuckDuckGo, Yahoo, Cốc Cốc ngay tại trình duyệt (`ERR_BLOCKED_BY_CLIENT`) **trước khi gửi request ra mạng**, giúp tránh lưu truy vấn lên Google My Activity.
+6. **Lớp bảo vệ `nsfw-guard` (chống xóa, chống sửa, chống gỡ lén):**
+   - Xem mục riêng bên dưới.
+
+## Lớp bảo vệ `nsfw-guard` — cài đặt
+
+```bash
+sudo ./harden.sh          # bật lớp bảo vệ
+sudo ./harden.sh --status # xem trạng thái
+```
+
+`install.sh` đã tự gọi `harden.sh` ở bước cuối, chạy lại lệnh trên là an toàn (idempotent).
+
+Mỗi file cấu hình quan trọng được **niêm phong** (bản sao + mã băm SHA-256) tại `/var/lib/.nsfw-guard/` và được dựng lại nguyên trạng nếu bị sửa hoặc xóa.
+
+| Thành phần | Vai trò |
+|---|---|
+| `nsfw-guard.service` | Vòng lặp 5 giây: kiểm tra băm, phục hồi file, bật lại unit/nftables/DNS bị gỡ |
+| `nsfw-guard.timer` | Quét dự phòng mỗi 2 phút, sống độc lập với service |
+| `/etc/cron.d/nsfw-guard` | Neo thứ ba: khởi động lại service nếu ai đó `systemctl stop` |
+| `/var/lib/.nsfw-guard/sealed.tar.gz` | Bản niêm phong đầy đủ, `chmod 600`, `chattr +i` |
+| `/usr/lib/.nsfw-guard/.key` | Khóa HMAC ký trạng thái khóa (2 bản) |
+
+Cơ chế chống phá hoại:
+
+- **File bị sửa tay** → phát hiện trong ≤ 5 giây, ghi đè từ bản niêm phong.
+- **File bị xóa** → tạo lại y nguyên đường dẫn và nội dung.
+- **`chattr -i` rồi sửa** → vòng quét vẫn bắt được và đặt lại `chattr +i`.
+- **`systemctl stop`/`disable`** → timer và cron bật lại.
+- **`nft flush ruleset`** → ruleset được nạp lại từ `/etc/nftables.conf`.
+- **Danh sách DNS bị cắt bớt** → đếm số dòng `local=/`, thiếu thì chạy lại trình cập nhật.
+- **Chỉnh đồng hồ lùi để hết hạn sớm** → mốc `MAX_SEEN_EPOCH` chỉ tiến, lùi quá 15 phút bị ghi nhận và cộng 1 ngày phạt (tối đa 7 ngày).
+- **Sửa file khóa để đổi `UNLOCK_EPOCH`** → chữ ký HMAC không khớp, bị ghi đè từ bản đã ký.
+
+## Chế độ cai nghiện (`lock.sh`)
+
+```bash
+sudo ./lock.sh 30            # khóa 30 ngày
+sudo ./lock.sh 90 --strict   # thêm: cấm sudo mở shell / chattr / nft / systemctl
+```
+
+Khi bật khóa, script in ra **mã khôi phục 16 ký tự** — hãy lưu ở nơi khác. Mã này dùng để thoát khóa sớm hoặc gỡ cài đặt trước hạn.
+
+```bash
+sudo nsfw-recovery --status        # xem còn bao lâu
+sudo nsfw-recovery --token <ma>    # mở khóa sớm
+sudo ./uninstall.sh --token <ma>   # gỡ khi đang khóa
+```
+
+Giới hạn an toàn để **không bao giờ tự khóa vĩnh viễn**:
+
+- Phạt tối đa 7 ngày, cộng dồn trên thời gian đã đặt.
+- Trần cứng 365 ngày kể từ lúc khóa — quá mốc đó khóa tự mở.
+- File trạng thái hỏng/hết chữ ký → **tắt phần khóa** (fail-open), giữ nguyên phần chặn DNS.
+- `harden.sh` khi chạy lỗi sẽ để nguyên hệ thống đang chạy, không chặn boot, không đụng mạng.
+
+Giới hạn thật lòng: ai có **quyền root và ngồi trước máy** thì luôn thắng — họ có thể xóa toàn bộ `/var/lib/.nsfw-guard`, sửa kernel, vào live USB. Lớp này không chống được người đó; nó khiến việc phá trở nên **tốn công, lộ liễu và bị phạt thời gian**, đủ để một cú bốc đồng không qua được. Muốn chặn cả root thì cần thiết bị ngoài (router/DNS gia đình) — xem mục DNS thượng nguồn.
 
 ## Gỡ cài đặt
 
 ```bash
 sudo ./uninstall.sh
 ```
+
+Đang trong thời gian khóa thì cần mã khôi phục:
+
+```bash
+sudo ./uninstall.sh --token <ma_khoi_phuc>
+```
+
+`uninstall.sh` dừng và gỡ `nsfw-guard`, bỏ `chattr +i`, xóa bản niêm phong, rồi mới gỡ các lớp chặn.
 
 ## Kết quả kiểm tra thực tế (`./status.sh`)
 

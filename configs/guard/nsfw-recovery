@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+# nsfw-guard — mo khoa bang ma khoi phuc.
+# Dung khi can thoat khoa som ma khong phai pha he thong.
+#   sudo nsfw-recovery --status
+#   sudo nsfw-recovery --token <ma>
+#   sudo nsfw-recovery --token <ma> --reseed
+set -uo pipefail
+
+GUARD_HOME="/usr/lib/.nsfw-guard"
+GUARD_STATE="/var/lib/.nsfw-guard"
+LOCK_MIRROR="/etc/nsfw-blocker.lock"
+LOCK_REPLICA="${GUARD_STATE}/lock.replica"
+LOCK_SIG="${GUARD_STATE}/lock.sig"
+
+if [ "${EUID}" -ne 0 ]; then
+  echo "Vui long chay voi quyen root: sudo nsfw-recovery --status"
+  exit 1
+fi
+
+meta_get() {
+  local f="$1" k="$2"
+  [ -r "${f}" ] || return 1
+  awk -F= -v key="$k" '$1==key { sub(/^[^=]*=/, ""); print; exit }' "${f}" 2>/dev/null
+}
+
+now_net() {
+  local hdr up
+  hdr="$(curl -fsSI -m 5 https://cloudflare.com 2>/dev/null |
+    awk -F': ' 'tolower($1)=="date"{print $2; exit}' | tr -d '\r' || true)"
+  if [ -n "${hdr}" ]; then
+    up="$(date -d "${hdr}" +%s 2>/dev/null || true)"
+    [ -n "${up}" ] && [ "${up}" -gt 1600000000 ] && { printf '%s' "${up}"; return 0; }
+  fi
+  date +%s
+}
+
+show_status() {
+  if [ ! -r "${LOCK_REPLICA}" ]; then
+    echo "Khong co khoa cai nghien nao dang bat."
+    return 0
+  fi
+  local now unlock locked days pen viol seen
+  now="$(now_net)"
+  unlock="$(meta_get "${LOCK_REPLICA}" UNLOCK_EPOCH)"; [ -n "${unlock}" ] || unlock=0
+  locked="$(meta_get "${LOCK_REPLICA}" LOCKED_AT)";  [ -n "${locked}" ] || locked=0
+  days="$(meta_get "${LOCK_REPLICA}" DAYS)";         [ -n "${days}" ] || days=0
+  pen="$(meta_get "${LOCK_REPLICA}" PENALTY_SECONDS)"; [ -n "${pen}" ] || pen=0
+  viol="$(meta_get "${LOCK_REPLICA}" VIOLATIONS)";   [ -n "${viol}" ] || viol=0
+  seen="$(meta_get "${LOCK_REPLICA}" MAX_SEEN_EPOCH)"; [ -n "${seen}" ] || seen=0
+
+  echo "=== Khoa cai nghien ==="
+  echo "  Bat dau:        $(date -d "@${locked}" '+%Y-%m-%d %H:%M:%S' 2>/dev/null)"
+  echo "  So ngay dat:    ${days}"
+  echo "  Phat them:      $((pen / 86400)) ngay (${viol} vi pham)"
+  echo "  Moc thoi gian:  $(date -d "@${seen}" '+%Y-%m-%d %H:%M:%S' 2>/dev/null)"
+  echo "  Het han:        $(date -d "@${unlock}" '+%Y-%m-%d %H:%M:%S' 2>/dev/null)"
+  if [ "${now}" -lt "${unlock}" ]; then
+    local rem=$((unlock - now))
+    echo "  Trang thai:     DANG KHOA — con $((rem / 86400))n $(((rem % 86400) / 3600))h"
+  else
+    echo "  Trang thai:     da het han, co the go bang ./uninstall.sh"
+  fi
+  echo
+  echo "Quen ma khoi phuc? Xem 'sudo nsfw-recovery --status --json' hoac cho het han."
+}
+
+verify_token() {
+  local token="$1" hash stored
+  stored="$(meta_get "${LOCK_REPLICA}" TOKEN_SHA256)"
+  if [ -z "${stored}" ]; then
+    stored="$(meta_get "${LOCK_MIRROR}" TOKEN_SHA256)"
+  fi
+  [ -n "${stored}" ] || return 1
+  hash="$(printf '%s' "${token}" | sha256sum | awk '{print $1}')"
+  [ "${hash}" = "${stored}" ]
+}
+
+clear_lock() {
+  chattr -i "${LOCK_MIRROR}" "${LOCK_REPLICA}" "${LOCK_SIG}" 2>/dev/null || true
+  rm -f "${LOCK_MIRROR}" "${LOCK_REPLICA}" "${LOCK_SIG}" \
+    "${GUARD_HOME}/lock.replica" "${GUARD_HOME}/lock.sig" \
+    "${GUARD_STATE}/last_penalty" 2>/dev/null || true
+  logger -t nsfw-guard -p daemon.notice -- "khoa duoc mo bang ma khoi phuc" 2>/dev/null || true
+}
+
+ACTION="status"
+TOKEN=""
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --status) ACTION="status" ;;
+    --token) shift; TOKEN="${1:-}" ;;
+    --json)   ACTION="json" ;;
+    -h|--help)
+      echo "Cach dung: sudo nsfw-recovery [--status|--json|--token <ma>]"
+      exit 0
+      ;;
+    *) echo "Tham so khong hop le: $1"; exit 1 ;;
+  esac
+  shift
+done
+
+if [ -n "${TOKEN}" ]; then
+  if [ ! -r "${LOCK_REPLICA}" ]; then
+    echo "Khong co khoa nao dang bat."
+    exit 0
+  fi
+  if verify_token "${TOKEN}"; then
+    clear_lock
+    echo "Da mo khoa. Lop chan DNS/trinh duyet van con — go bang ./uninstall.sh neu muon."
+    exit 0
+  fi
+  echo "Ma khoi phuc khong dung."
+  exit 1
+fi
+
+case "${ACTION}" in
+  json)
+    if [ -r "${LOCK_REPLICA}" ]; then
+      awk -F= 'NF{printf "\"%s\": \"%s\",\n", $1, substr($0, index($0,"=")+1)}' "${LOCK_REPLICA}"
+    fi
+    ;;
+  *) show_status ;;
+esac

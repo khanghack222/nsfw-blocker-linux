@@ -1,0 +1,22 @@
+[Unit]
+Description=NSFW Guard — dich vu bao ve lop chan 18+
+Documentation=https://github.com/khanghack222/nsfw-blocker-linux
+After=local-fs.target network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/.nsfw-guard/guard-daemon.sh
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+KillSignal=SIGTERM
+Nice=-5
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelLogs=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=NSFW Guard — quet phuc hoi dinh ky
+Documentation=https://github.com/khanghack222/nsfw-blocker-linux
+StartLimitIntervalSec=0
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=2min
+AccuracySec=15s
+Persistent=true
+Unit=nsfw-guard-heal.service
+
+[Install]
+WantedBy=timers.target
