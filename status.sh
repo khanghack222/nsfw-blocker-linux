@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+echo "=== 0. Trạng thái khóa cai nghiện ==="
+if [ -f /etc/nsfw-blocker.lock ]; then
+  # shellcheck disable=SC1091
+  source /etc/nsfw-blocker.lock
+  NOW_EPOCH=$(date +%s)
+  if [ "${NOW_EPOCH}" -lt "${UNLOCK_EPOCH:-0}" ]; then
+    REM=$((UNLOCK_EPOCH - NOW_EPOCH))
+    echo "  Đang khóa: còn $((REM / 86400)) ngày $(((REM % 86400) / 3600)) giờ (hết hạn $(date -d "@${UNLOCK_EPOCH}" '+%Y-%m-%d %H:%M:%S'))"
+  else
+    echo "  Đã hết hạn khóa (có thể gỡ nếu muốn)."
+  fi
+else
+  echo "  Chưa bật khóa hẹn giờ (chạy: sudo ./lock.sh 30)"
+fi
+
 echo "=== 1. Dịch vụ hệ thống ==="
 for svc in NetworkManager nftables adblock-dns-update.timer; do
   printf "  %-28s %s\n" "${svc}:" "$(systemctl is-active "${svc}" 2>/dev/null || true)"
