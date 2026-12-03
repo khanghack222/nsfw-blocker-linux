@@ -9,7 +9,7 @@ ADBLOCK_SOURCES=(
 )
 
 NSFW_SOURCES=(
-  "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/domains/nsfw.txt"
+  "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/dnsmasq/nsfw.txt"
   "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts"
   "https://raw.githubusercontent.com/tiuxo/hosts/master/porn"
 )
