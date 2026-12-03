@@ -1,176 +1,168 @@
-# NSFW Blocker & Privacy Guard
+<div align="center">
+  <img src="assets/hero.svg" alt="NSFW Blocker & Privacy Guard" width="100%">
+</div>
 
-[![CI](https://github.com/khanghack222/nsfw-blocker-linux/actions/workflows/ci.yml/badge.svg)](https://github.com/khanghack222/nsfw-blocker-linux/actions/workflows/ci.yml)
+<h1 align="center">NSFW Blocker &amp; Privacy Guard</h1>
 
-Bộ cấu hình chặn trang web 18+ toàn hệ thống nhiều lớp, có lớp chống xóa/sửa và chế độ cai nghiện — cho **Linux** (Debian, Ubuntu, Linux Mint, Fedora, Arch Linux, openSUSE) và **Windows 10 / 11**.
+<p align="center">
+  <b>Block porn at the DNS layer, seal the configuration, and make relapsing cost real time.</b><br>
+  Linux · Windows 10/11 · one command · MIT
+</p>
 
-- Linux: `install.sh` / `lock.sh` / `status.sh` / `uninstall.sh`
-- Windows: [`windows/`](windows/README.md) — `install.ps1`, `lock.ps1`, `status.ps1`, `uninstall.ps1`
+<p align="center">
+  <a href="https://github.com/khanghack222/nsfw-blocker-linux/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/khanghack222/nsfw-blocker-linux/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square">
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows%2010%2F11-0ea5e9?style=flat-square">
+  <a href="https://github.com/khanghack222/nsfw-blocker-linux/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/khanghack222/nsfw-blocker-linux?style=flat-square&color=f59e0b"></a>
+  <a href="README.vi.md"><img alt="Tiếng Việt" src="https://img.shields.io/badge/README-Tiếng%20Việt-dc2626?style=flat-square"></a>
+</p>
 
-## Cài đặt nhanh bằng 1 lệnh (Linux)
+---
+
+Most content filters fail the same way: **they are one command away from off.**
+
+Switch the DNS server, open an incognito window, delete a single line from `/etc/hosts` — done. This repo is built for the other failure mode: the 2 a.m. impulse. Five layers of blocking, a guard that puts every layer back within seconds, and a lock mode where removing the guard costs **days**.
+
+```
+Browser policy  →  DNS  →  firewall  →  search guard      all inside
+        ↑                                                  nsfw-guard
+        └──────── verified seal · auto-restore · time penalty
+```
+
+## Quick start
+
+**Linux** — Debian, Ubuntu, Mint, Fedora, Arch, openSUSE:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/khanghack222/nsfw-blocker-linux/main/install.sh | sudo bash
 ```
 
-Hoặc clone repo về máy:
-
-```bash
-git clone https://github.com/khanghack222/nsfw-blocker-linux.git
-cd nsfw-blocker-linux
-sudo ./install.sh
-./status.sh
-```
-
-## Các lớp bảo vệ
-
-1. **DNS cục bộ (`dnsmasq` + HaGeZi NSFW + tên miền Việt Nam):**
-   - Chặn ~164.000 tên miền 18+ quốc tế (`99-nsfw-multi.conf`) và ~81.000 mục adblock/tracker (`99-hagezi-adblock.conf`), cùng danh sách 18+ Việt Nam (`vlxx.*`, `sextop1.*`, `phimsex.*`, `viet69.*`, `heovl.*`, `gaigu.*`, `thiendia*`, `lauxanh.*`, `hentaivn.*`, `lxhentai.*`, `sayhentai.*`...) và toàn bộ đuôi miền `.porn`, `.sex`, `.xxx`, `.adult`.
-   - Chặn các máy chủ DNS-over-HTTPS (`dns.google`, `cloudflare-dns.com`, `mozilla.cloudflare-dns.com`...).
-   - Ép SafeSearch qua DNS cho `Google`, `Bing`, `DuckDuckGo`.
-   - Tự động cập nhật hàng tuần qua `adblock-dns-update.timer`.
-2. **DNS gia đình thượng nguồn (`NetworkManager` + Cloudflare for Families):**
-   - Ép dùng `1.1.1.3` và `1.0.0.3` cho mọi kết nối Wi-Fi/Ethernet (`15-family-dns.conf`), chặn cả tên miền 18+ mới chưa có trong danh sách cục bộ.
-3. **Tường lửa chống vượt rào (`nftables`):**
-   - Chặn kết nối ra cổng DoT (`853`), chặn truy vấn DNS trực tiếp ra ngoài cổng `53` (chỉ cho phép loopback, LAN nội bộ và `1.1.1.3` / `1.0.0.3`), chặn rò rỉ DNS IPv6.
-4. **Chính sách trình duyệt (`Chromium`, `Google Chrome`, `Brave`, `Firefox`):**
-   - Tắt DoH, ép SafeSearch, chặn tên miền 18+ (`URLBlocklist` / `WebsiteFilter`).
-   - Tắt lưu lịch sử duyệt web cục bộ (`SavingBrowserHistoryDisabled: true`, tự dọn khi thoát, tắt Chrome Sync).
-5. **Tiện ích `NSFW Search Guard` (MV3 `declarativeNetRequest`):**
-   - 84 rule chặn truy vấn tìm kiếm từ khóa 18+ trên Google, YouTube, Bing, DuckDuckGo, Yahoo, Cốc Cốc, Brave, Ecosia, Startpage, Yandex ngay tại trình duyệt (`ERR_BLOCKED_BY_CLIENT`) **trước khi gửi request ra mạng**, giúp tránh lưu truy vấn lên Google My Activity.
-   - Mỗi cụm từ có dấu cách được khớp cả dạng `+` và `%20`.
-6. **Lớp bảo vệ `nsfw-guard` (chống xóa, chống sửa, chống gỡ lén):**
-   - Xem mục riêng bên dưới.
-
-## Lớp bảo vệ `nsfw-guard` — cài đặt
-
-```bash
-sudo ./harden.sh          # bật lớp bảo vệ
-sudo ./harden.sh --status # xem trạng thái
-```
-
-`install.sh` đã tự gọi `harden.sh` ở bước cuối, chạy lại lệnh trên là an toàn (idempotent).
-
-Mỗi file cấu hình quan trọng được **niêm phong** (bản sao + mã băm SHA-256) tại `/var/lib/.nsfw-guard/` và được dựng lại nguyên trạng nếu bị sửa hoặc xóa.
-
-| Thành phần | Vai trò |
-|---|---|
-| `nsfw-guard.service` | Vòng lặp 5 giây: kiểm tra băm, phục hồi file, bật lại unit/nftables/DNS bị gỡ |
-| `nsfw-guard.timer` | Quét dự phòng mỗi 2 phút, sống độc lập với service |
-| `/etc/cron.d/nsfw-guard` | Neo thứ ba: khởi động lại service nếu ai đó `systemctl stop` |
-| `/var/lib/.nsfw-guard/sealed.tar.gz` | Bản niêm phong đầy đủ, `chmod 600`, `chattr +i` |
-| `/usr/lib/.nsfw-guard/.key` | Khóa HMAC ký trạng thái khóa (2 bản) |
-
-Cơ chế chống phá hoại:
-
-- **File bị sửa tay** → phát hiện trong ≤ 5 giây, ghi đè từ bản niêm phong.
-- **File bị xóa** → tạo lại y nguyên đường dẫn và nội dung.
-- **`chattr -i` rồi sửa** → vòng quét vẫn bắt được và đặt lại `chattr +i`.
-- **`systemctl stop`/`disable`** → timer và cron bật lại.
-- **`nft flush ruleset`** → ruleset được nạp lại từ `/etc/nftables.conf`.
-- **Danh sách DNS bị cắt bớt** → đếm số dòng `local=/`, thiếu thì chạy lại trình cập nhật.
-- **Chỉnh đồng hồ lùi để hết hạn sớm** → mốc `MAX_SEEN_EPOCH` chỉ tiến, lùi quá 15 phút bị ghi nhận và cộng 1 ngày phạt (tối đa 7 ngày).
-- **Sửa file khóa để đổi `UNLOCK_EPOCH`** → chữ ký HMAC không khớp, bị ghi đè từ bản đã ký.
-
-## An toàn khi cài đặt — cái gì **không** bị đụng
-
-Bộ script này chạm vào DNS, firewall và policy trình duyệt, nên các điểm sau được xử lý để không làm hỏng máy:
-
-- **Không `flush ruleset`.** Tường lửa chỉ dùng một bảng riêng `inet nsfw_guard`, tạo/xóa đúng bảng đó. Docker, libvirt, tailscale, wireguard, fail2ban của bạn giữ nguyên. (Có test: thêm bảng giả lập docker + rule NAT, nạp lại cấu hình 3 lần, bảng và rule vẫn còn.)
-- **Không phá dpkg/apt.** `/etc/nftables.conf` là conffile của gói `nftables`, nên `harden.sh` cài hook `/etc/apt/apt.conf.d/99-nsfw-guard-immutable`: trước mỗi thao tác gói thì bỏ `chattr +i`, xong thì khóa lại. Nếu không có hook này, `apt upgrade` sẽ gặp "Operation not permitted" và có thể làm hỏng trạng thái gói.
-- **Không để máy mất DNS.** Sau khi cài, `install.sh` kiểm tra dnsmasq có trả lời trên `127.0.0.1` không. Nếu không, nó **tự bật lại** `DNSStubListener` của `systemd-resolved` và reload NetworkManager. `uninstall.sh` cũng gỡ file đó và bật lại stub — trước đây file này bị bỏ sót khi gỡ.
-- **Không chặn nhầm tên miền phổ biến.** Danh sách sau khi cài (≈245.000 mục, số thật thay đổi theo nguồn mỗi tuần) được đối chiếu: không có `google.com`, `youtube.com`, `facebook.com`, `github.com`, `cloudflare.com`, `wikipedia.org`, `reddit.com`, `microsoft.com`, `apple.com`, `shopee.vn`, `zalo.me`, `vnexpress.net`... TLD trần bị chặn chỉ có 4: `.porn`, `.sex`, `.xxx`, `.adult`.
-- **Không tự khóa vĩnh viễn.** Đã mô tả ở mục trên: trần 365 ngày, phạt tối đa 7 ngày, fail-open khi trạng thái hỏng.
-- **Không làm chậm máy khi mất mạng.** Trình cập nhật danh sách có khóa `flock` và cooldown 30 phút — mất mạng thì nó không quay vòng tải lại mỗi 5 giây.
-
-Hai thứ vẫn có thể gây khó chịu, nói trước:
-
-- **DNS thượng nguồn bị ép về Cloudflare Family (`1.1.1.3`).** Nếu bạn dùng DNS nội bộ công ty, VPN có split-DNS, hoặc mạng phải qua captive portal, tên miền nội bộ sẽ không phân giải được. Gỡ `configs/networkmanager/15-family-dns.conf` trước khi cài nếu thuộc trường hợp đó.
-- **Danh sách adblock (≈80.000 mục) chặn cả tracker.** Vài tính năng của trang web (đăng nhập qua SDK, thanh toán nhúng) có thể hỏng. Đây là lựa chọn của repo, không phải của lớp `nsfw-guard`.
-
-## Chế độ cai nghiện (`lock.sh`)
-
-```bash
-sudo ./lock.sh 30            # khóa 30 ngày
-sudo ./lock.sh 90 --strict   # thêm: cấm sudo mở shell / chattr / nft / systemctl
-```
-
-Khi bật khóa, script in ra **mã khôi phục 16 ký tự** — hãy lưu ở nơi khác. Mã này dùng để thoát khóa sớm hoặc gỡ cài đặt trước hạn.
-
-```bash
-sudo nsfw-recovery --status        # xem còn bao lâu
-sudo nsfw-recovery --token <ma>    # mở khóa sớm
-sudo ./uninstall.sh --token <ma>   # gỡ khi đang khóa
-```
-
-Giới hạn an toàn để **không bao giờ tự khóa vĩnh viễn**:
-
-- Phạt tối đa 7 ngày, cộng dồn trên thời gian đã đặt.
-- Trần cứng 365 ngày kể từ lúc khóa — quá mốc đó khóa tự mở.
-- File trạng thái hỏng/hết chữ ký → **tắt phần khóa** (fail-open), giữ nguyên phần chặn DNS.
-- `harden.sh` khi chạy lỗi sẽ để nguyên hệ thống đang chạy, không chặn boot, không đụng mạng.
-
-Giới hạn thật lòng: ai có **quyền root và ngồi trước máy** thì luôn thắng — họ có thể xóa toàn bộ `/var/lib/.nsfw-guard`, sửa kernel, vào live USB. Lớp này không chống được người đó; nó khiến việc phá trở nên **tốn công, lộ liễu và bị phạt thời gian**, đủ để một cú bốc đồng không qua được. Muốn chặn cả root thì cần thiết bị ngoài (router/DNS gia đình) — xem mục DNS thượng nguồn.
-
-## Gỡ cài đặt
-
-```bash
-sudo ./uninstall.sh
-```
-
-Đang trong thời gian khóa thì cần mã khôi phục:
-
-```bash
-sudo ./uninstall.sh --token <ma_khoi_phuc>
-```
-
-`uninstall.sh` dừng và gỡ `nsfw-guard`, bỏ `chattr +i`, xóa bản niêm phong, rồi mới gỡ các lớp chặn.
-
-### Windows 10 / 11
-
-Xem hướng dẫn riêng: [`windows/README.md`](windows/README.md).
+**Windows 10 / 11** — PowerShell as Administrator:
 
 ```powershell
-# PowerShell (Run as administrator), trong thư mục windows/
+git clone https://github.com/khanghack222/nsfw-blocker-linux.git
+cd nsfw-blocker-linux\windows
+Set-ExecutionPolicy -Scope Process Bypass -Force
 .\install.ps1
-.\lock.ps1 -Days 30
-.\status.ps1
-.\uninstall.ps1
 ```
 
-Bản Windows dùng Task Scheduler (2 neo độc lập) thay cho systemd, Windows
-Firewall thay cho nftables, và registry policy thay cho policy file. Cùng một
-mô hình: trạng thái khóa ký HMAC, bản sao dự phòng, chống lùi đồng hồ, phạt
-tối đa 7 ngày, trần 365 ngày, fail-open khi trạng thái hỏng.
-
-## Kiểm tra chất lượng
-
-Danh sách chặn có **một nguồn duy nhất** là khối `RULES` trong
-`configs/update-adblock-dns`; ba file phụ thuộc (Windows hosts, Chromium,
-Firefox) được sinh tự động, không sửa tay:
+Then check the machine actually blocks what it claims:
 
 ```bash
-python3 tools/sync-lists.py          # sinh lại 3 file
-python3 tools/sync-lists.py --check  # CI: báo lỗi nếu lệch
-
-bash tools/check.sh                  # bash, JSON, đồng bộ, bất biến guard, link
-pwsh -NoProfile -File windows/tests/selftest.ps1   # self-test lớp Windows
+./status.sh          # Linux
+.\status.ps1         # Windows
 ```
 
-CI chạy mỗi lần push và mỗi thứ Hai hằng tuần (kiểm tra nguồn blocklist còn
-hoạt động). Badge ở đầu README là trạng thái lần chạy gần nhất.
+## Why it is hard to undo
 
-## Ví dụ kết quả kiểm tra (`./status.sh`)
+| Attack | What happens |
+|---|---|
+| Edit or delete a config file | Restored from a SHA-256 sealed copy within seconds (Linux: 5 s loop; Windows: 5 min task) |
+| `chattr -i` then edit | Attribute is put back, file restored, tamper logged |
+| `systemctl stop` / disable the guard | Second timer and a cron anchor turn it back on |
+| `nft flush ruleset` | Ruleset reloaded from `/etc/nftables.conf` |
+| Trim the DNS blocklist | Line count is checked; the updater refetches |
+| Roll the clock back | `MaxSeen` only moves forward; >15 min back is logged and penalised |
+| Hand-edit the lock state | HMAC-SHA256 signature fails, state is replaced by the signed copy |
+| Delete the state registry key (Windows) | Signed replica in the sealed folder is read instead |
+| Delete a scheduled task (Windows) | Each task recreates the other on its next run |
 
-Số liệu dưới đây là ví dụ từ một máy đã cài; địa chỉ IP và tên miền cụ thể thay
-đổi theo mạng và thời điểm.
+Every tamper adds **1 day** on top of the lock, capped at 7 days. The lock itself is capped at 365 days from the moment it was set, and a corrupted state file **unlocks** instead of bricking the machine.
+
+## Lock mode
+
+```bash
+sudo ./lock.sh 30            # 30 days, prints a 16-character recovery token
+sudo ./lock.sh 90 --strict   # also blocks sudo shell / chattr / nft / systemctl
+```
+
+```powershell
+.\lock.ps1 -Days 30
+```
+
+Write the token down and keep it away from the machine. It is the only way out before the timer runs out:
+
+```bash
+sudo nsfw-recovery --status
+sudo nsfw-recovery --token <token>
+sudo ./uninstall.sh --token <token>
+```
+
+```powershell
+.\lock.ps1 -Status
+.\lock.ps1 -Unlock <token>
+.\uninstall.ps1 -Token <token>
+```
+
+The token is stored as a salted hash inside the signed state — you can re-read it with `lock.ps1 -Token` (admin only), but nobody can forge a new one by editing files.
+
+## What is actually blocked
+
+<div align="center"><img src="assets/layers.svg" alt="Defence layers" width="100%"></div>
+
+1. **Local DNS** (`dnsmasq`): ~245,000 NSFW / adblock domains, Vietnamese 18+ mirrors (`vlxx.*`, `sextop1.*`, `phimsex.*`, `viet69.*`, `gaigu.*`, `thiendia*`, `hentaivn.*`…), the four adult TLDs, and public DoH endpoints. SafeSearch forced for Google, Bing, DuckDuckGo. Updated weekly by a systemd timer.
+2. **Upstream family DNS**: `1.1.1.3` / `1.0.0.3` for every Wi-Fi/Ethernet connection, so domains that are not in the local list still get filtered.
+3. **Firewall**: DoT (853) dropped; direct DNS (53) to the outside world dropped, loopback + LAN + family resolver allowed; IPv6 DNS leaks blocked. Linux uses its own `inet nsfw_guard` table — **never** `flush ruleset`, so Docker, libvirt, WireGuard and fail2ban rules survive.
+4. **Browser policy**: `URLBlocklist` / `WebsiteFilter`, DoH off, SafeSearch, YouTube Restricted Mode, incognito and history off, Chrome Sync off.
+5. **Search guard extension** (`declarativeNetRequest`, MV3): 84 rules over 11 engines (Google, YouTube, Bing, DuckDuckGo, Yahoo, Cốc Cốc, Brave, Ecosia, Startpage, Yandex), blocking explicit queries with `ERR_BLOCKED_BY_CLIENT` **before** the request leaves the browser — so nothing lands in Google My Activity.
+6. **`nsfw-guard`**: the sealing, healing, penalty layer described above. Linux uses systemd + timer + cron; Windows uses two independent scheduled tasks.
+
+## What it does **not** touch
+
+- **Your other firewall rules.** A separate table only; no `flush ruleset`.
+- **`apt` / `dpkg`.** `/etc/nftables.conf` is a package conffile, so `harden.sh` installs an APT hook that lifts `chattr +i` before every package operation and restores it afterwards. Without it, `apt upgrade` would fail with *Operation not permitted*.
+- **Your DNS when the network is already broken.** Resolution is tested **before** the switch and again after; the old DNS is restored automatically if the new one fails. `uninstall.sh` also brings `systemd-resolved`'s stub listener back.
+- **Popular domains.** Checked after install: no `google.com`, `youtube.com`, `facebook.com`, `github.com`, `cloudflare.com`, `wikipedia.org`, `reddit.com`, `microsoft.com`, `shopee.vn`, `vnexpress.net`. Only four bare TLDs are blocked.
+- **Your machine, ever permanently.** 365-day ceiling, 7-day penalty cap, fail-open on corrupt state, updater cooldown so a broken network does not hammer anything.
+- **Anything private.** No telemetry, no analytics, no account, no network calls except fetching public blocklists.
+
+## FAQ
+
+**Will it break my work VPN / split DNS?**
+Linux: remove `configs/networkmanager/15-family-dns.conf` before installing. Windows: `.\install.ps1 -SkipDns` — the guard records the opt-out and never re-applies DNS. Blocking still works through hosts + browser policy.
+
+**Does it slow the network down?**
+`dnsmasq` runs locally with a 4,096-entry cache; the upstream resolver is Cloudflare. DNS is normally faster than stock.
+
+**Docker / libvirt / Tailscale still work?**
+Yes. nftables changes are scoped to one table, and VPN/virtual adapters are excluded from DNS changes on Windows.
+
+**I forgot the token.**
+The lock expires on its own (365 days maximum). Recovery without the token means Administrator/root work on the machine — which is the honest limit: **local root always wins.** The guard raises the cost, makes it visible, and bills time for it. It is not a jail for a determined admin.
+
+**Is this spyware?**
+No process reads your browsing history, sends nothing anywhere, and there is no server component. Read the code: it is shell and PowerShell.
+
+**Does it support Windows 10?**
+Yes, 19041+ (2004) and every Windows 11 build. See [`windows/README.md`](windows/README.md) for details, recovery and uninstall.
+
+## Repo layout
 
 ```text
-=== 1. Dịch vụ hệ thống ===
+install.sh, uninstall.sh, status.sh, lock.sh, harden.sh   Linux entry points
+configs/            dnsmasq, nftables, NetworkManager, browser policy, guard
+chromium-extension/ MV3 search guard (84 DNR rules)
+windows/            PowerShell port: installer, guard, lock, status, uninstall
+tools/              sync-lists.py (single source of truth), check.sh (CI)
+```
+
+Block lists have **one source**: the `RULES` block in `configs/update-adblock-dns`. Everything else is generated, and CI fails if the generated files drift:
+
+```bash
+python3 tools/sync-lists.py --check
+bash tools/check.sh
+```
+
+## Evidence
+
+Real output from an installed machine (IPs vary by network):
+
+```text
+=== 1. System services ===
   NetworkManager:              active
   nftables:                    active
   adblock-dns-update.timer:    active
-=== 2. Kiểm tra DNS 18+ & SafeSearch (@127.0.0.1) ===
+=== 2. NSFW DNS + SafeSearch check (@127.0.0.1) ===
   pornhub.com          -> NXDOMAIN
   xvideos.com          -> NXDOMAIN
   vlxx.dev             -> NXDOMAIN
@@ -178,13 +170,24 @@ Số liệu dưới đây là ví dụ từ một máy đã cài; địa chỉ I
   dns.google           -> NXDOMAIN
   www.google.com       -> NOERROR    216.239.38.120
   youtube.com          -> NOERROR    142.250.199.238
-=== 3. Kiểm tra chống vượt rào DNS trực tiếp (@8.8.8.8) ===
+=== 3. Direct DNS bypass attempt (@8.8.8.8) ===
 ;; communications error to 8.8.8.8#53: connection refused
 ```
 
-- Khi tìm kiếm từ khóa 18+ trên Google/YouTube trong Chromium: trả về **`ERR_BLOCKED_BY_CLIENT`** trước khi gửi request ra mạng.
-- Xem thêm bộ danh sách chặn tên miền Việt Nam dùng cho Pi-hole / AdGuard Home / OpenWrt: [khanghack222/vn-blocklist](https://github.com/khanghack222/vn-blocklist).
+Vietnamese domain lists for Pi-hole / AdGuard Home / OpenWrt live here: [khanghack222/vn-blocklist](https://github.com/khanghack222/vn-blocklist).
 
-## Lưu ý về tài khoản Google / Gmail
+## One note about Google accounts
 
-Chính sách trên máy Linux không thể tự xóa dữ liệu đã đồng bộ sẵn trên máy chủ Google. Nếu trước đó có đồng bộ qua tài khoản Gmail, hãy vào `https://myactivity.google.com/activitycontrols` để tắt **Hoạt động trên web và ứng dụng** (*Web & App Activity*) và xóa hoạt động cũ nếu cần.
+Nothing on a local machine can delete data already synced to Google's servers. If you used Chrome while signed in, turn off **Web & App Activity** at <https://myactivity.google.com/activitycontrols> and delete past activity.
+
+---
+
+<div align="center">
+
+**If this kept you out of a bad tab at 2 a.m., leave a star — it is how the next person finds it.**
+
+<a href="https://github.com/khanghack222/nsfw-blocker-linux/stargazers"><img src="https://img.shields.io/github/stars/khanghack222/nsfw-blocker-linux?style=for-the-badge&color=f59e0b" alt="Star this repo"></a>
+
+[Tiếng Việt](README.vi.md) · [Windows guide](windows/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
+
+</div>

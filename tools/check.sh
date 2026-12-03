@@ -102,7 +102,7 @@ python3 - <<'PY'
 import re, sys
 from pathlib import Path
 bad = 0
-for doc in [Path('README.md'), Path('windows/README.md'), Path('CONTRIBUTING.md'), Path('SECURITY.md')]:
+for doc in [Path('README.md'), Path('README.vi.md'), Path('windows/README.md'), Path('CONTRIBUTING.md'), Path('SECURITY.md')]:
     if not doc.exists():
         continue
     text = doc.read_text(encoding='utf-8')
@@ -128,22 +128,33 @@ errs = []
 rules = json.load(open('chromium-extension/nsfw-search-guard/rules.json'))
 engines = {d for r in rules for d in r['condition']['requestDomains']}
 
-root = Path('README.md').read_text(encoding='utf-8')
-m = re.search(r'(\d+) rule chặn truy vấn', root)
-if m and int(m.group(1)) != len(rules):
-    errs.append(f'README: {m.group(1)} rule, thuc te {len(rules)}')
-
-contrib = Path('CONTRIBUTING.md').read_text(encoding='utf-8')
-m = re.search(r'hiện có (\d+) engine', contrib)
-if m and int(m.group(1)) != len(engines):
-    errs.append(f'CONTRIBUTING: {m.group(1)} engine, thuc te {len(engines)}')
+# Moi con so duoc cong bo trong tai lieu phai khop file that. Quet ca ban
+# tieng Anh va tieng Viet de khong co trang nao bi lech sau khi sua danh sach.
+DOCS = ['README.md', 'README.vi.md', 'CONTRIBUTING.md']
+# So rule/engine con duoc ve trong banner -> cung phai khop.
+SCAN_NUM = DOCS + ['assets/layers.svg']
+for name in SCAN_NUM:
+    p = Path(name)
+    if not p.exists():
+        continue
+    text = p.read_text(encoding='utf-8')
+    for m in re.finditer(r'(\d+)\s+rules?\b', text):
+        if int(m.group(1)) != len(rules):
+            errs.append(f'{name}: "{m.group(0)}", thuc te {len(rules)}')
+    for m in re.finditer(r'(\d+)\s+engines?\b', text):
+        if int(m.group(1)) != len(engines):
+            errs.append(f'{name}: "{m.group(0)}", thuc te {len(engines)}')
 
 domains = [l for l in Path('windows/config/domains.txt').read_text(encoding='utf-8').splitlines()
            if l.strip() and not l.startswith('#')]
-wread = Path('windows/README.md').read_text(encoding='utf-8')
-m = re.search(r'(\d+) domain 18\+', wread)
-if m and int(m.group(1)) != len(domains):
-    errs.append(f'windows/README: {m.group(1)} domain, thuc te {len(domains)}')
+for name in ['windows/README.md'] + DOCS:
+    p = Path(name)
+    if not p.exists():
+        continue
+    text = p.read_text(encoding='utf-8')
+    for m in re.finditer(r'(\d+)\s+domain\b', text):
+        if int(m.group(1)) != len(domains):
+            errs.append(f'{name}: "{m.group(0)}", thuc te {len(domains)}')
 
 if errs:
     print('  FAIL ' + '; '.join(errs))
